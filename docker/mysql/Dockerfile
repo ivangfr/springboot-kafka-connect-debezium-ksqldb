@@ -1,4 +1,4 @@
-FROM mysql:9.2.0
+FROM mysql:9.7.4
 
 LABEL maintainer="ivangfr@yahoo.com.br"
 
