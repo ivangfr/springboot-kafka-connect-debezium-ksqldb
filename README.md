@@ -25,11 +25,11 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 
 - ### kafka-research-consumer
 
-  `Spring Boot` application that listens messages from the topic `reviews_researchers_institutes_articles` (that is one of `ksqlDB` outputs) and save the payload of those messages (i.e, reviews with detailed information) in `Elasticsearch`.
+  `Spring Boot` application that listens to messages from the topic `reviews_researchers_institutes_articles` (that is one of `ksqlDB` outputs) and saves the payload of those messages (i.e., reviews with detailed information) in `Elasticsearch`.
 
 ## Prerequisites
 
-- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher;
+- [`Java 25`](https://www.oracle.com/java/technologies/downloads/#java25) or higher.
 - A containerization tool (e.g., [`Docker`](https://www.docker.com), [`Podman`](https://podman.io), etc.)
 
 ## Start Environment
@@ -50,7 +50,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
   
 ## Create Kafka Topics
 
-In order to have topics in `Kafka` with more than `1` partition, we must create them manually and not wait for the connectors to create for us. So, for it:
+In order to have topics in `Kafka` with more than `1` partition, we must create them manually and not wait for the connectors to create them for us. So, to do it:
 
 - In a terminal, make sure you are in the `springboot-kafka-connect-debezium-ksqldb` root folder.
 
@@ -72,7 +72,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   curl -i -X POST localhost:8083/connectors -H 'Content-Type: application/json' -d @connectors/elasticsearch-sink-articles.json
   ```
 
-- You can check the state of the connectors and their tasks on `Kafka Connect UI` (http://localhost:8086) or calling `kafka-connect` endpoint:
+- You can check the state of the connectors and their tasks on `Kafka Connect UI` (http://localhost:8086) or by calling the `kafka-connect` endpoint:
   ```bash
   curl localhost:8083/connectors/debezium-mysql-source-researchdb/status
   curl localhost:8083/connectors/elasticsearch-sink-institutes/status
@@ -92,7 +92,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   ./mvnw clean spring-boot:run --projects research-service -Dspring-boot.run.jvmArguments="-Dserver.port=9080"
   ```
-  It will create some articles, institutes and researchers. If you don't want it, just set to `false` the properties `load-samples.articles.enabled`, `load-samples.institutes.enabled` and `load-samples.researchers.enabled` in `application.yml`.
+  It will create some articles, institutes and researchers. If you don't want it, just set the properties `load-samples.articles.enabled`, `load-samples.institutes.enabled` and `load-samples.researchers.enabled` to `false` in `application.yml`.
 
 - The Swagger link is http://localhost:9080/swagger-ui.html
 
@@ -100,7 +100,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   curl -i -X POST localhost:9080/api/reviews \
     -H "Content-Type: application/json" \
-    -d "{ \"researcherId\": 1, \"articleId\": 1, \"comment\": \"Ln 56: replace the 'a' by 'an'\"}"
+    -d "{ \"researcherId\": 1, \"articleId\": 1, \"comment\": \"Ln 56: replace 'a' with 'an'\"}"
   ```
 
 ## Run ksqlDB-cli
@@ -114,7 +114,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
     confluentinc/cp-ksqldb-cli:7.9.5 http://ksqldb-server:8088
   ```
 
-- On `ksqlDB-cli` command line, run the following commands:
+- On the `ksqlDB-cli` command line, run the following commands:
 
   - Set `auto.offset.reset` value:
     ```bash
@@ -145,14 +145,14 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
 
 ## Create connectors (4/4)
 
-- In a terminal, make sure you are in the `springboot-kafka-connect-debezium-ksqldb` root folder.
+- In a new terminal, make sure you are in the `springboot-kafka-connect-debezium-ksqldb` root folder.
 
 - Run the `curl` command below to create `elasticsearch-sink-researchers` connector in `kafka-connect`:
   ```bash
   curl -i -X POST localhost:8083/connectors -H 'Content-Type: application/json' -d @connectors/elasticsearch-sink-researchers.json
   ```
 
-- You can check the state of the connector and its task on `Kafka Connect UI` (http://localhost:8086) or calling `kafka-connect` endpoint:
+- You can check the state of the connector and its task on `Kafka Connect UI` (http://localhost:8086) or by calling the `kafka-connect` endpoint:
   ```bash
   curl localhost:8083/connectors/elasticsearch-sink-researchers/status
   ```
@@ -165,7 +165,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   ./mvnw clean spring-boot:run --projects kafka-research-consumer -Dspring-boot.run.jvmArguments="-Dserver.port=9081"
   ```
-  > The command below generates the Java class `ReviewMessage` from Avro file present in `src/main/resources/avro`.
+  > The command below generates the Java class `ReviewMessage` from the Avro file present in `src/main/resources/avro`.
   > ```bash
   > ./mvnw generate-sources --projects kafka-research-consumer
   > ```
@@ -181,7 +181,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
 
 - Go to the terminal where `ksql-cli` is running.
   
-- On `ksql-cli` command line, run the following query:
+- On the `ksql-cli` command line, run the following query:
   ```bash
   SELECT * FROM "reviews_researchers_institutes_articles" EMIT CHANGES;
   ```
@@ -234,10 +234,10 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   `Kafka Manager` can be accessed at http://localhost:9000
 
   _Configuration_
-  - First, you must create a new cluster. Click on `Cluster` (dropdown on the header) and then on `Add Cluster`.
-  - Type the name of your cluster in `Cluster Name` field, for example: `MyCluster`.
-  - Type `zookeeper:2181` in `Cluster Zookeeper Hosts` field.
-  - Enable checkbox `Poll consumer information (Not recommended for large # of consumers if ZK is used for offsets tracking on older Kafka versions)`.
+  - First, you must create a new cluster. Click on `Cluster` (dropdown in the header) and then on `Add Cluster`.
+  - Type the name of your cluster in the `Cluster Name` field, for example: `MyCluster`.
+  - Type `zookeeper:2181` in the `Cluster Zookeeper Hosts` field.
+  - Enable the checkbox `Poll consumer information (Not recommended for large # of consumers if ZK is used for offsets tracking on older Kafka versions)`.
   - Click on `Save` button at the bottom of the page.
 
 - **Elasticsearch**
@@ -269,7 +269,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
     FROM reviews a, researchers b, articles c \
     WHERE a.researcher_id = b.id and a.article_id = c.id;
     ```
-  > Type `exit` to leave `MySQL` terminal
+  > Type `exit` to leave the `MySQL` terminal
 
 ## Shutdown
 
