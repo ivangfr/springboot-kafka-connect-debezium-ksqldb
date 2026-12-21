@@ -1,9 +1,9 @@
 package com.ivanfranchin.researchservice.institute;
 
-import com.ivanfranchin.researchservice.institute.model.Institute;
 import com.ivanfranchin.researchservice.institute.dto.CreateInstituteRequest;
 import com.ivanfranchin.researchservice.institute.dto.InstituteResponse;
 import com.ivanfranchin.researchservice.institute.dto.UpdateInstituteRequest;
+import com.ivanfranchin.researchservice.institute.model.Institute;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -43,7 +43,7 @@ public class InstituteController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public InstituteResponse createInstitute(@Valid @RequestBody CreateInstituteRequest createInstituteRequest) {
-        Institute institute = Institute.from(createInstituteRequest);
+        Institute institute = createInstituteRequest.toDomain();
         institute = instituteService.saveInstitute(institute);
         return InstituteResponse.from(institute);
     }
@@ -51,7 +51,7 @@ public class InstituteController {
     @PatchMapping("/{id}")
     public InstituteResponse updateResearcher(@PathVariable Long id, @Valid @RequestBody UpdateInstituteRequest updateInstituteRequest) {
         Institute institute = instituteService.validateAndGetInstitute(id);
-        Institute.updateFrom(updateInstituteRequest, institute);
+        updateInstituteRequest.update(institute);
         institute = instituteService.saveInstitute(institute);
         return InstituteResponse.from(institute);
     }

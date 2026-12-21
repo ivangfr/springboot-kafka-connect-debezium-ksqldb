@@ -42,24 +42,13 @@ public class ResearcherService {
 
     public Researcher createResearcherFrom(CreateResearcherRequest createResearcherRequest) {
         Institute institute = instituteService.validateAndGetInstitute(createResearcherRequest.instituteId());
-
-        Researcher researcher = new Researcher();
-        researcher.setFirstName(createResearcherRequest.firstName());
-        researcher.setLastName(createResearcherRequest.lastName());
-        researcher.setInstitute(institute);
-        return researcher;
+        return createResearcherRequest.toDomain(institute);
     }
 
     public void updateResearcherFrom(UpdateResearcherRequest updateResearcherRequest, Researcher researcher) {
-        if (updateResearcherRequest.firstName() != null) {
-            researcher.setFirstName(updateResearcherRequest.firstName());
-        }
-        if (updateResearcherRequest.lastName() != null) {
-            researcher.setLastName(updateResearcherRequest.lastName());
-        }
-        if (updateResearcherRequest.instituteId() != null) {
-            Institute institute = instituteService.validateAndGetInstitute(updateResearcherRequest.instituteId());
-            researcher.setInstitute(institute);
-        }
+        Institute institute = updateResearcherRequest.instituteId() == null
+                ? null
+                : instituteService.validateAndGetInstitute(updateResearcherRequest.instituteId());
+        updateResearcherRequest.update(researcher, institute);
     }
 }

@@ -41,7 +41,7 @@ public class ReviewController {
     @PatchMapping("/{id}")
     public ReviewResponse updateReview(@PathVariable Long id, @Valid @RequestBody UpdateReviewRequest updateReviewRequest) {
         Review review = reviewService.validateAndGetReview(id);
-        Review.updateFrom(updateReviewRequest, review);
+        updateReviewRequest.update(review);
         review = reviewService.saveReview(review);
         return ReviewResponse.from(review);
     }

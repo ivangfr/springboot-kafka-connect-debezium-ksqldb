@@ -39,11 +39,6 @@ public class ReviewService {
     public Review createReviewFrom(CreateReviewRequest createReviewRequest) {
         Researcher researcher = researcherService.validateAndGetResearcher(createReviewRequest.researcherId());
         Article article = articleService.validateAndGetArticle(createReviewRequest.articleId());
-
-        Review review = new Review();
-        review.setResearcher(researcher);
-        review.setArticle(article);
-        review.setComment(createReviewRequest.comment());
-        return review;
+        return createReviewRequest.toDomain(researcher, article);
     }
 }

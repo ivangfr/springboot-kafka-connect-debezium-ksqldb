@@ -1,9 +1,9 @@
 package com.ivanfranchin.researchservice.article;
 
-import com.ivanfranchin.researchservice.article.model.Article;
 import com.ivanfranchin.researchservice.article.dto.ArticleResponse;
 import com.ivanfranchin.researchservice.article.dto.CreateArticleRequest;
 import com.ivanfranchin.researchservice.article.dto.UpdateArticleRequest;
+import com.ivanfranchin.researchservice.article.model.Article;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -43,7 +43,7 @@ public class ArticleController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public ArticleResponse createArticle(@Valid @RequestBody CreateArticleRequest createArticleRequest) {
-        Article article = Article.from(createArticleRequest);
+        Article article = createArticleRequest.toDomain();
         article = articleService.saveArticle(article);
         return ArticleResponse.from(article);
     }
@@ -51,7 +51,7 @@ public class ArticleController {
     @PatchMapping("/{id}")
     public ArticleResponse updateArticle(@PathVariable Long id, @Valid @RequestBody UpdateArticleRequest updateArticleRequest) {
         Article article = articleService.validateAndGetArticle(id);
-        Article.updateFrom(updateArticleRequest, article);
+        updateArticleRequest.update(article);
         article = articleService.saveArticle(article);
         return ArticleResponse.from(article);
     }

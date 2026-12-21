@@ -2,7 +2,6 @@ package com.ivanfranchin.researchservice.review.model;
 
 import com.ivanfranchin.researchservice.article.model.Article;
 import com.ivanfranchin.researchservice.researcher.model.Researcher;
-import com.ivanfranchin.researchservice.review.dto.UpdateReviewRequest;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.ForeignKey;
@@ -52,11 +51,5 @@ public class Review {
     @PreUpdate
     public void onPreUpdate() {
         updatedAt = LocalDateTime.now();
-    }
-
-    public static void updateFrom(UpdateReviewRequest updateReviewRequest, Review review) {
-        if (updateReviewRequest.comment() != null) {
-            review.setComment(updateReviewRequest.comment());
-        }
     }
 }

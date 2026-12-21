@@ -1,7 +1,5 @@
 package com.ivanfranchin.researchservice.institute.model;
 
-import com.ivanfranchin.researchservice.institute.dto.CreateInstituteRequest;
-import com.ivanfranchin.researchservice.institute.dto.UpdateInstituteRequest;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -40,17 +38,5 @@ public class Institute {
     @PreUpdate
     public void onPreUpdate() {
         updatedAt = LocalDateTime.now();
-    }
-
-    public static Institute from(CreateInstituteRequest createInstituteRequest) {
-        Institute institute = new Institute();
-        institute.setName(createInstituteRequest.name());
-        return institute;
-    }
-
-    public static void updateFrom(UpdateInstituteRequest updateInstituteRequest, Institute institute) {
-        if (updateInstituteRequest.name() != null) {
-            institute.setName(updateInstituteRequest.name());
-        }
     }
 }
