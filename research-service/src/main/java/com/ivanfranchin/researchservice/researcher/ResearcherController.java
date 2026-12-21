@@ -43,16 +43,16 @@ public class ResearcherController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public ResearcherResponse createResearcher(@Valid @RequestBody CreateResearcherRequest createResearcherRequest) {
-        Researcher researcher = researcherService.createResearcherFrom(createResearcherRequest);
-        researcher = researcherService.saveResearchers(researcher);
+        Researcher researcher = researcherService.createResearcher(createResearcherRequest);
+        researcher = researcherService.saveResearcher(researcher);
         return ResearcherResponse.from(researcher);
     }
 
     @PatchMapping("/{id}")
     public ResearcherResponse updateResearcher(@PathVariable Long id, @Valid @RequestBody UpdateResearcherRequest updateResearcherRequest) {
         Researcher researcher = researcherService.validateAndGetResearcher(id);
-        researcherService.updateResearcherFrom(updateResearcherRequest, researcher);
-        researcher = researcherService.saveResearchers(researcher);
+        researcherService.updateResearcher(updateResearcherRequest, researcher);
+        researcher = researcherService.saveResearcher(researcher);
         return ResearcherResponse.from(researcher);
     }
 

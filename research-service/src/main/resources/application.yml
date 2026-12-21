@@ -2,6 +2,7 @@ spring:
   application:
     name: research-service
   jpa:
+    open-in-view: false
     hibernate:
       ddl-auto: none
   datasource:

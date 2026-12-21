@@ -5,6 +5,8 @@ import lombok.Data;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.elasticsearch.annotations.Document;
 
+import java.util.Objects;
+
 @Data
 @Document(indexName = "reviews", createIndex = false)
 public class Review {
@@ -28,13 +30,13 @@ public class Review {
         Review review = new Review();
         review.setReviewId(reviewMessage.getREVIEWID());
         review.setArticleId(reviewMessage.getARTICLEID());
-        review.setArticleTitle(reviewMessage.getARTICLETITLE().toString());
+        review.setArticleTitle(Objects.toString(reviewMessage.getARTICLETITLE(), null));
         review.setReviewerId(reviewMessage.getREVIEWERID());
-        review.setReviewerFirstName(reviewMessage.getREVIEWERFIRSTNAME().toString());
-        review.setReviewerLastName(reviewMessage.getREVIEWERLASTNAME().toString());
+        review.setReviewerFirstName(Objects.toString(reviewMessage.getREVIEWERFIRSTNAME(), null));
+        review.setReviewerLastName(Objects.toString(reviewMessage.getREVIEWERLASTNAME(), null));
         review.setInstituteId(reviewMessage.getINSTITUTEID());
-        review.setInstituteName(reviewMessage.getINSTITUTENAME().toString());
-        review.setComment(reviewMessage.getCOMMENT().toString());
+        review.setInstituteName(Objects.toString(reviewMessage.getINSTITUTENAME(), null));
+        review.setComment(Objects.toString(reviewMessage.getCOMMENT(), null));
         review.setCreatedAt(reviewMessage.getCREATEDAT());
         return review;
     }

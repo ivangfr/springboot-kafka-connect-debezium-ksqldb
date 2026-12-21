@@ -13,10 +13,6 @@ public record CreateReviewRequest(
         @Schema(example = "Ln 56: replace the 'a' by 'an'") @NotBlank String comment) {
 
     public Review toDomain(Researcher researcher, Article article) {
-        Review review = new Review();
-        review.setResearcher(researcher);
-        review.setArticle(article);
-        review.setComment(comment);
-        return review;
+        return Review.from(article, researcher, comment);
     }
 }

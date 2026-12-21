@@ -27,6 +27,7 @@ public class ReviewsConsumer {
     public void listen(List<Message<ReviewMessage>> messages, Acknowledgment ack) {
         log.info("Received batch of messages with size: {}", messages.size());
         List<Review> reviews = messages.stream()
+                .filter(message -> message.getPayload() != null)
                 .peek(this::logMessageReceived)
                 .map(message -> Review.from(message.getPayload()))
                 .toList();

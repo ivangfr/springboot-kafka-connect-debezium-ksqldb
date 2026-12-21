@@ -49,7 +49,7 @@ public class InstituteController {
     }
 
     @PatchMapping("/{id}")
-    public InstituteResponse updateResearcher(@PathVariable Long id, @Valid @RequestBody UpdateInstituteRequest updateInstituteRequest) {
+    public InstituteResponse updateInstitute(@PathVariable Long id, @Valid @RequestBody UpdateInstituteRequest updateInstituteRequest) {
         Institute institute = instituteService.validateAndGetInstitute(id);
         updateInstituteRequest.update(institute);
         institute = instituteService.saveInstitute(institute);
@@ -57,7 +57,7 @@ public class InstituteController {
     }
 
     @DeleteMapping("/{id}")
-    public InstituteResponse deleteResearcher(@PathVariable Long id) {
+    public InstituteResponse deleteInstitute(@PathVariable Long id) {
         Institute institute = instituteService.validateAndGetInstitute(id);
         instituteService.deleteInstitute(institute);
         return InstituteResponse.from(institute);

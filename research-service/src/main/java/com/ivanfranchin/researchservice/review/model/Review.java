@@ -13,23 +13,32 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
 import java.time.LocalDateTime;
 
-@Data
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
 @Entity
 @Table(name = "reviews")
 public class Review {
 
+    @EqualsAndHashCode.Include
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "researcher_id", nullable = false, foreignKey = @ForeignKey(name = "FK_RESEARCHER"))
     private Researcher researcher;
 
+    @ToString.Exclude
     @ManyToOne
     @JoinColumn(name = "article_id", nullable = false, foreignKey = @ForeignKey(name = "FK_ARTICLE"))
     private Article article;
@@ -42,6 +51,14 @@ public class Review {
 
     @Column(nullable = false)
     private LocalDateTime updatedAt;
+
+    public static Review from(Article article, Researcher researcher, String comment) {
+        Review review = new Review();
+        review.setArticle(article);
+        review.setResearcher(researcher);
+        review.setComment(comment);
+        return review;
+    }
 
     @PrePersist
     public void onPrePersist() {

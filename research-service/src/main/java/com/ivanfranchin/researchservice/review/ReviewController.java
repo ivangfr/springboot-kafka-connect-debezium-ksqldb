@@ -33,7 +33,7 @@ public class ReviewController {
     @ResponseStatus(HttpStatus.CREATED)
     @PostMapping
     public ReviewResponse createReview(@Valid @RequestBody CreateReviewRequest createReviewRequest) {
-        Review review = reviewService.createReviewFrom(createReviewRequest);
+        Review review = reviewService.createReview(createReviewRequest);
         review = reviewService.saveReview(review);
         return ReviewResponse.from(review);
     }

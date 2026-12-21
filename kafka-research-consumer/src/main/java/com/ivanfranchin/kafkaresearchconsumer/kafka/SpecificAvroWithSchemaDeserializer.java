@@ -4,9 +4,9 @@ import io.confluent.kafka.serializers.AbstractKafkaAvroDeserializer;
 import io.confluent.kafka.serializers.KafkaAvroDeserializerConfig;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.Schema;
+import org.apache.avro.specific.SpecificData;
 import org.apache.kafka.common.serialization.Deserializer;
 
-import java.lang.reflect.Field;
 import java.util.Map;
 
 @Slf4j
@@ -23,7 +23,7 @@ public class SpecificAvroWithSchemaDeserializer extends AbstractKafkaAvroDeseria
     @Override
     public void configure(Map<String, ?> configs, boolean isKey) {
         this.configure(new KafkaAvroDeserializerConfig(configs));
-        readerSchema = getSchema(getRecordClass(configs, isKey));
+        readerSchema = SpecificData.get().getSchema(getRecordClass(configs, isKey));
     }
 
     private Class<?> getRecordClass(Map<String, ?> configs, boolean isKey) {
@@ -46,18 +46,11 @@ public class SpecificAvroWithSchemaDeserializer extends AbstractKafkaAvroDeseria
         }
     }
 
-    private Schema getSchema(Class<?> targetType) {
-        try {
-            Field field = targetType.getDeclaredField("SCHEMA$");
-            return (Schema) field.get(null);
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            throw new IllegalArgumentException(
-                    String.format("Unable to get Avro Schema from the class '%s'", targetType.getName()), e);
-        }
-    }
-
     @Override
     public Object deserialize(String topic, byte[] bytes) {
+        if (bytes == null) {
+            return null;
+        }
         return super.deserialize(bytes, readerSchema);
     }
 

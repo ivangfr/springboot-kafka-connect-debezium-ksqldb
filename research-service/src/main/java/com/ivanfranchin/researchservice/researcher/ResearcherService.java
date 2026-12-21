@@ -10,11 +10,13 @@ import com.ivanfranchin.researchservice.researcher.model.Researcher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @RequiredArgsConstructor
 @Service
+@Transactional(readOnly = true)
 public class ResearcherService {
 
     private final ResearcherRepository researcherRepository;
@@ -28,24 +30,27 @@ public class ResearcherService {
         return researcherRepository.findById(id).orElseThrow(() -> new ResearcherNotFoundException(id));
     }
 
-    public Researcher saveResearchers(Researcher researcher) {
+    @Transactional
+    public Researcher saveResearcher(Researcher researcher) {
         return researcherRepository.save(researcher);
     }
 
+    @Transactional
     public void deleteResearcher(Researcher researcher) {
         try {
             researcherRepository.delete(researcher);
+            researcherRepository.flush();
         } catch (DataIntegrityViolationException e) {
             throw new ResearcherDeletionException(researcher.getId());
         }
     }
 
-    public Researcher createResearcherFrom(CreateResearcherRequest createResearcherRequest) {
+    public Researcher createResearcher(CreateResearcherRequest createResearcherRequest) {
         Institute institute = instituteService.validateAndGetInstitute(createResearcherRequest.instituteId());
         return createResearcherRequest.toDomain(institute);
     }
 
-    public void updateResearcherFrom(UpdateResearcherRequest updateResearcherRequest, Researcher researcher) {
+    public void updateResearcher(UpdateResearcherRequest updateResearcherRequest, Researcher researcher) {
         Institute institute = updateResearcherRequest.instituteId() == null
                 ? null
                 : instituteService.validateAndGetInstitute(updateResearcherRequest.instituteId());
