@@ -180,7 +180,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ./mvnw clean spring-boot:run --projects kafka-research-consumer -Dspring-boot.run.jvmArguments="-Dserver.port=9082"
   ```
 
-## Testing
+## End-to-End Demo
 
 - Go to the terminal where `ksql-cli` is running.
   
@@ -280,7 +280,26 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
 - Go to the terminal where `ksql-cli` is running and press `Ctrl+C` to stop the `SELECT`; then, type `exit`.
 - To stop and remove compose containers, network and volumes, go to a terminal and, inside the `springboot-kafka-connect-debezium-ksqldb` root folder, run the command below.
   ```bash
-  docker compose down -v
+  docker compose -f compose.yaml down -v
+  ```
+
+## Running Tests
+
+In a terminal, make sure you are inside the `springboot-kafka-connect-debezium-ksqldb` root folder:
+
+- **research-service**
+  ```bash
+  ./mvnw clean test --projects research-service
+  ```
+
+- **kafka-research-consumer**
+  ```bash
+  ./mvnw clean test --projects kafka-research-consumer
+  ```
+
+- Alternatively, to run all tests at once:
+  ```bash
+  ./mvnw clean test
   ```
 
 ## Cleanup
