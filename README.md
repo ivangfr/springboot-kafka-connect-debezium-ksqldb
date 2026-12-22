@@ -280,7 +280,7 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
 - Go to the terminal where `ksql-cli` is running and press `Ctrl+C` to stop the `SELECT`; then, type `exit`.
 - To stop and remove compose containers, network and volumes, go to a terminal and, inside the `springboot-kafka-connect-debezium-ksqldb` root folder, run the command below.
   ```bash
-  docker compose -f compose.yaml down -v
+  docker compose down -v
   ```
 
 ## Running Tests
