@@ -46,10 +46,10 @@ public class ReviewController {
         return ReviewResponse.from(review);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public ReviewResponse deleteReview(@PathVariable Long id) {
+    public void deleteReview(@PathVariable Long id) {
         Review review = reviewService.validateAndGetReview(id);
         reviewService.deleteReview(review);
-        return ReviewResponse.from(review);
     }
 }

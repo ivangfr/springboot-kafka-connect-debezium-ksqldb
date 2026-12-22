@@ -2,13 +2,16 @@ spring:
   application:
     name: research-service
   jpa:
+    # Close the persistence context when the service transaction ends.
+    # Lazy associations needed by responses must be fetched explicitly
+    # (see ResearcherRepository's @EntityGraph).
     open-in-view: false
     hibernate:
       ddl-auto: none
   datasource:
     url: jdbc:mysql://${MYSQL_ADDR:localhost}:3306/researchdb?characterEncoding=UTF-8&serverTimezone=UTC
-    username: root
-    password: secret
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:secret}
 
 logging.level:
   org.hibernate:

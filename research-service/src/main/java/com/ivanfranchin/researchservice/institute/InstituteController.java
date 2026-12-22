@@ -56,10 +56,10 @@ public class InstituteController {
         return InstituteResponse.from(institute);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public InstituteResponse deleteInstitute(@PathVariable Long id) {
+    public void deleteInstitute(@PathVariable Long id) {
         Institute institute = instituteService.validateAndGetInstitute(id);
         instituteService.deleteInstitute(institute);
-        return InstituteResponse.from(institute);
     }
 }

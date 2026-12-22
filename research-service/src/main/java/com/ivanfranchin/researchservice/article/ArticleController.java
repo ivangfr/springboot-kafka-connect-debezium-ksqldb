@@ -56,10 +56,10 @@ public class ArticleController {
         return ArticleResponse.from(article);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public ArticleResponse deleteArticle(@PathVariable Long id) {
+    public void deleteArticle(@PathVariable Long id) {
         Article article = articleService.validateAndGetArticle(id);
         articleService.deleteArticle(article);
-        return ArticleResponse.from(article);
     }
 }

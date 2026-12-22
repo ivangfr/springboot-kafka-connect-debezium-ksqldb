@@ -56,10 +56,10 @@ public class ResearcherController {
         return ResearcherResponse.from(researcher);
     }
 
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{id}")
-    public ResearcherResponse deleteResearcher(@PathVariable Long id) {
+    public void deleteResearcher(@PathVariable Long id) {
         Researcher researcher = researcherService.validateAndGetResearcher(id);
         researcherService.deleteResearcher(researcher);
-        return ResearcherResponse.from(researcher);
     }
 }
