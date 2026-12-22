@@ -8,11 +8,11 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 public record CreateReviewRequest(
-        @Schema(example = "1") @Positive Long researcherId,
-        @Schema(example = "1") @Positive Long articleId,
-        @Schema(example = "Ln 56: replace the 'a' by 'an'") @NotBlank String comment) {
+    @Schema(example = "1") @Positive Long researcherId,
+    @Schema(example = "1") @Positive Long articleId,
+    @Schema(example = "Ln 56: replace the 'a' by 'an'") @NotBlank String comment) {
 
-    public Review toDomain(Researcher researcher, Article article) {
-        return Review.from(article, researcher, comment);
-    }
+  public Review toDomain(Researcher researcher, Article article) {
+    return Review.from(article, researcher, comment);
+  }
 }

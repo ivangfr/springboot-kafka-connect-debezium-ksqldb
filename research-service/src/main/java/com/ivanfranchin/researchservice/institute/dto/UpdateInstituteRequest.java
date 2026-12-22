@@ -6,9 +6,9 @@ import jakarta.validation.constraints.Size;
 
 public record UpdateInstituteRequest(@Schema(example = "UCSF") @Size(min = 1) String name) {
 
-    public void update(Institute institute) {
-        if (name != null) {
-            institute.setName(name);
-        }
+  public void update(Institute institute) {
+    if (name != null) {
+      institute.setName(name);
     }
+  }
 }

@@ -13,12 +13,11 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import java.time.LocalDateTime;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -28,35 +27,38 @@ import java.time.LocalDateTime;
 @Table(name = "researchers")
 public class Researcher {
 
-    @EqualsAndHashCode.Include
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Id
-    private Long id;
+  @EqualsAndHashCode.Include
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Id
+  private Long id;
 
-    @Column(nullable = false)
-    private String firstName;
+  @Column(nullable = false)
+  private String firstName;
 
-    @Column(nullable = false)
-    private String lastName;
+  @Column(nullable = false)
+  private String lastName;
 
-    @Column(nullable = false)
-    private LocalDateTime createdAt;
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
 
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
+  @Column(nullable = false)
+  private LocalDateTime updatedAt;
 
-    @ToString.Exclude
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "institute_id", nullable = false, foreignKey = @ForeignKey(name = "FK_INSTITUTE"))
-    private Institute institute;
+  @ToString.Exclude
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(
+      name = "institute_id",
+      nullable = false,
+      foreignKey = @ForeignKey(name = "FK_INSTITUTE"))
+  private Institute institute;
 
-    @PrePersist
-    public void onPrePersist() {
-        createdAt = updatedAt = LocalDateTime.now();
-    }
+  @PrePersist
+  public void onPrePersist() {
+    createdAt = updatedAt = LocalDateTime.now();
+  }
 
-    @PreUpdate
-    public void onPreUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
+  @PreUpdate
+  public void onPreUpdate() {
+    updatedAt = LocalDateTime.now();
+  }
 }

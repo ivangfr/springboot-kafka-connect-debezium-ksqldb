@@ -7,15 +7,15 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
 public record CreateResearcherRequest(
-        @Schema(example = "Ivan") @NotBlank String firstName,
-        @Schema(example = "Franchin") @NotBlank String lastName,
-        @Schema(example = "1") @Positive Long instituteId) {
+    @Schema(example = "Ivan") @NotBlank String firstName,
+    @Schema(example = "Franchin") @NotBlank String lastName,
+    @Schema(example = "1") @Positive Long instituteId) {
 
-    public Researcher toDomain(Institute institute) {
-        Researcher researcher = new Researcher();
-        researcher.setFirstName(firstName);
-        researcher.setLastName(lastName);
-        researcher.setInstitute(institute);
-        return researcher;
-    }
+  public Researcher toDomain(Institute institute) {
+    Researcher researcher = new Researcher();
+    researcher.setFirstName(firstName);
+    researcher.setLastName(lastName);
+    researcher.setInstitute(institute);
+    return researcher;
+  }
 }

@@ -18,32 +18,33 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional(readOnly = true)
 public class ReviewService {
 
-    private final ReviewRepository reviewRepository;
-    private final ResearcherService researcherService;
-    private final ArticleService articleService;
+  private final ReviewRepository reviewRepository;
+  private final ResearcherService researcherService;
+  private final ArticleService articleService;
 
-    public Review validateAndGetReview(Long id) {
-        return reviewRepository.findById(id).orElseThrow(() -> new ReviewNotFoundException(id));
-    }
+  public Review validateAndGetReview(Long id) {
+    return reviewRepository.findById(id).orElseThrow(() -> new ReviewNotFoundException(id));
+  }
 
-    @Transactional
-    public Review saveReview(Review review) {
-        return reviewRepository.save(review);
-    }
+  @Transactional
+  public Review saveReview(Review review) {
+    return reviewRepository.save(review);
+  }
 
-    @Transactional
-    public void deleteReview(Review review) {
-        try {
-            reviewRepository.delete(review);
-            reviewRepository.flush();
-        } catch (DataIntegrityViolationException e) {
-            throw new ReviewDeletionException(review.getId());
-        }
+  @Transactional
+  public void deleteReview(Review review) {
+    try {
+      reviewRepository.delete(review);
+      reviewRepository.flush();
+    } catch (DataIntegrityViolationException e) {
+      throw new ReviewDeletionException(review.getId());
     }
+  }
 
-    public Review createReview(CreateReviewRequest createReviewRequest) {
-        Researcher researcher = researcherService.validateAndGetResearcher(createReviewRequest.researcherId());
-        Article article = articleService.validateAndGetArticle(createReviewRequest.articleId());
-        return createReviewRequest.toDomain(researcher, article);
-    }
+  public Review createReview(CreateReviewRequest createReviewRequest) {
+    Researcher researcher =
+        researcherService.validateAndGetResearcher(createReviewRequest.researcherId());
+    Article article = articleService.validateAndGetArticle(createReviewRequest.articleId());
+    return createReviewRequest.toDomain(researcher, article);
+  }
 }

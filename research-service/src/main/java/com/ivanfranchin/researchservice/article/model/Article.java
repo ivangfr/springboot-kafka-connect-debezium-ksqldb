@@ -8,12 +8,11 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import java.time.LocalDateTime;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -23,27 +22,27 @@ import java.time.LocalDateTime;
 @Table(name = "articles")
 public class Article {
 
-    @EqualsAndHashCode.Include
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+  @EqualsAndHashCode.Include
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private Long id;
 
-    @Column(nullable = false)
-    private String title;
+  @Column(nullable = false)
+  private String title;
 
-    @Column(nullable = false)
-    private LocalDateTime createdAt;
+  @Column(nullable = false)
+  private LocalDateTime createdAt;
 
-    @Column(nullable = false)
-    private LocalDateTime updatedAt;
+  @Column(nullable = false)
+  private LocalDateTime updatedAt;
 
-    @PrePersist
-    public void onPrePersist() {
-        createdAt = updatedAt = LocalDateTime.now();
-    }
+  @PrePersist
+  public void onPrePersist() {
+    createdAt = updatedAt = LocalDateTime.now();
+  }
 
-    @PreUpdate
-    public void onPreUpdate() {
-        updatedAt = LocalDateTime.now();
-    }
+  @PreUpdate
+  public void onPreUpdate() {
+    updatedAt = LocalDateTime.now();
+  }
 }

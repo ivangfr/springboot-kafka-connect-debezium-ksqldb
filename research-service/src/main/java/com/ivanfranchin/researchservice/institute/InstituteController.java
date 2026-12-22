@@ -5,6 +5,7 @@ import com.ivanfranchin.researchservice.institute.dto.InstituteResponse;
 import com.ivanfranchin.researchservice.institute.dto.UpdateInstituteRequest;
 import com.ivanfranchin.researchservice.institute.model.Institute;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,49 +18,46 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/institutes")
 public class InstituteController {
 
-    private final InstituteService instituteService;
+  private final InstituteService instituteService;
 
-    @GetMapping
-    public List<InstituteResponse> getAllInstitutes() {
-        return instituteService.getAllInstitutes()
-                .stream()
-                .map(InstituteResponse::from)
-                .toList();
-    }
+  @GetMapping
+  public List<InstituteResponse> getAllInstitutes() {
+    return instituteService.getAllInstitutes().stream().map(InstituteResponse::from).toList();
+  }
 
-    @GetMapping("/{id}")
-    public InstituteResponse getInstitute(@PathVariable Long id) {
-        Institute institute = instituteService.validateAndGetInstitute(id);
-        return InstituteResponse.from(institute);
-    }
+  @GetMapping("/{id}")
+  public InstituteResponse getInstitute(@PathVariable Long id) {
+    Institute institute = instituteService.validateAndGetInstitute(id);
+    return InstituteResponse.from(institute);
+  }
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
-    public InstituteResponse createInstitute(@Valid @RequestBody CreateInstituteRequest createInstituteRequest) {
-        Institute institute = createInstituteRequest.toDomain();
-        institute = instituteService.saveInstitute(institute);
-        return InstituteResponse.from(institute);
-    }
+  @ResponseStatus(HttpStatus.CREATED)
+  @PostMapping
+  public InstituteResponse createInstitute(
+      @Valid @RequestBody CreateInstituteRequest createInstituteRequest) {
+    Institute institute = createInstituteRequest.toDomain();
+    institute = instituteService.saveInstitute(institute);
+    return InstituteResponse.from(institute);
+  }
 
-    @PatchMapping("/{id}")
-    public InstituteResponse updateInstitute(@PathVariable Long id, @Valid @RequestBody UpdateInstituteRequest updateInstituteRequest) {
-        Institute institute = instituteService.validateAndGetInstitute(id);
-        updateInstituteRequest.update(institute);
-        institute = instituteService.saveInstitute(institute);
-        return InstituteResponse.from(institute);
-    }
+  @PatchMapping("/{id}")
+  public InstituteResponse updateInstitute(
+      @PathVariable Long id, @Valid @RequestBody UpdateInstituteRequest updateInstituteRequest) {
+    Institute institute = instituteService.validateAndGetInstitute(id);
+    updateInstituteRequest.update(institute);
+    institute = instituteService.saveInstitute(institute);
+    return InstituteResponse.from(institute);
+  }
 
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @DeleteMapping("/{id}")
-    public void deleteInstitute(@PathVariable Long id) {
-        Institute institute = instituteService.validateAndGetInstitute(id);
-        instituteService.deleteInstitute(institute);
-    }
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  @DeleteMapping("/{id}")
+  public void deleteInstitute(@PathVariable Long id) {
+    Institute institute = instituteService.validateAndGetInstitute(id);
+    instituteService.deleteInstitute(institute);
+  }
 }

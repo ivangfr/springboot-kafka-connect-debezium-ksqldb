@@ -22,34 +22,35 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/reviews")
 public class ReviewController {
 
-    private final ReviewService reviewService;
+  private final ReviewService reviewService;
 
-    @GetMapping("/{id}")
-    public ReviewResponse getReview(@PathVariable Long id) {
-        Review review = reviewService.validateAndGetReview(id);
-        return ReviewResponse.from(review);
-    }
+  @GetMapping("/{id}")
+  public ReviewResponse getReview(@PathVariable Long id) {
+    Review review = reviewService.validateAndGetReview(id);
+    return ReviewResponse.from(review);
+  }
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
-    public ReviewResponse createReview(@Valid @RequestBody CreateReviewRequest createReviewRequest) {
-        Review review = reviewService.createReview(createReviewRequest);
-        review = reviewService.saveReview(review);
-        return ReviewResponse.from(review);
-    }
+  @ResponseStatus(HttpStatus.CREATED)
+  @PostMapping
+  public ReviewResponse createReview(@Valid @RequestBody CreateReviewRequest createReviewRequest) {
+    Review review = reviewService.createReview(createReviewRequest);
+    review = reviewService.saveReview(review);
+    return ReviewResponse.from(review);
+  }
 
-    @PatchMapping("/{id}")
-    public ReviewResponse updateReview(@PathVariable Long id, @Valid @RequestBody UpdateReviewRequest updateReviewRequest) {
-        Review review = reviewService.validateAndGetReview(id);
-        updateReviewRequest.update(review);
-        review = reviewService.saveReview(review);
-        return ReviewResponse.from(review);
-    }
+  @PatchMapping("/{id}")
+  public ReviewResponse updateReview(
+      @PathVariable Long id, @Valid @RequestBody UpdateReviewRequest updateReviewRequest) {
+    Review review = reviewService.validateAndGetReview(id);
+    updateReviewRequest.update(review);
+    review = reviewService.saveReview(review);
+    return ReviewResponse.from(review);
+  }
 
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @DeleteMapping("/{id}")
-    public void deleteReview(@PathVariable Long id) {
-        Review review = reviewService.validateAndGetReview(id);
-        reviewService.deleteReview(review);
-    }
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  @DeleteMapping("/{id}")
+  public void deleteReview(@PathVariable Long id) {
+    Review review = reviewService.validateAndGetReview(id);
+    reviewService.deleteReview(review);
+  }
 }

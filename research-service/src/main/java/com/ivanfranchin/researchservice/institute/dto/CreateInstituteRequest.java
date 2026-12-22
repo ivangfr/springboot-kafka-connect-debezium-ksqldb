@@ -6,9 +6,9 @@ import jakarta.validation.constraints.NotBlank;
 
 public record CreateInstituteRequest(@Schema(example = "MIT") @NotBlank String name) {
 
-    public Institute toDomain() {
-        Institute institute = new Institute();
-        institute.setName(name);
-        return institute;
-    }
+  public Institute toDomain() {
+    Institute institute = new Institute();
+    institute.setName(name);
+    return institute;
+  }
 }

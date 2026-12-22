@@ -5,6 +5,7 @@ import com.ivanfranchin.researchservice.researcher.dto.ResearcherResponse;
 import com.ivanfranchin.researchservice.researcher.dto.UpdateResearcherRequest;
 import com.ivanfranchin.researchservice.researcher.model.Researcher;
 import jakarta.validation.Valid;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,49 +18,46 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.List;
-
 @RequiredArgsConstructor
 @RestController
 @RequestMapping("/api/researchers")
 public class ResearcherController {
 
-    private final ResearcherService researcherService;
+  private final ResearcherService researcherService;
 
-    @GetMapping
-    public List<ResearcherResponse> getAllResearchers() {
-        return researcherService.getAllResearchers()
-                .stream()
-                .map(ResearcherResponse::from)
-                .toList();
-    }
+  @GetMapping
+  public List<ResearcherResponse> getAllResearchers() {
+    return researcherService.getAllResearchers().stream().map(ResearcherResponse::from).toList();
+  }
 
-    @GetMapping("/{id}")
-    public ResearcherResponse getResearcher(@PathVariable Long id) {
-        Researcher researcher = researcherService.validateAndGetResearcher(id);
-        return ResearcherResponse.from(researcher);
-    }
+  @GetMapping("/{id}")
+  public ResearcherResponse getResearcher(@PathVariable Long id) {
+    Researcher researcher = researcherService.validateAndGetResearcher(id);
+    return ResearcherResponse.from(researcher);
+  }
 
-    @ResponseStatus(HttpStatus.CREATED)
-    @PostMapping
-    public ResearcherResponse createResearcher(@Valid @RequestBody CreateResearcherRequest createResearcherRequest) {
-        Researcher researcher = researcherService.createResearcher(createResearcherRequest);
-        researcher = researcherService.saveResearcher(researcher);
-        return ResearcherResponse.from(researcher);
-    }
+  @ResponseStatus(HttpStatus.CREATED)
+  @PostMapping
+  public ResearcherResponse createResearcher(
+      @Valid @RequestBody CreateResearcherRequest createResearcherRequest) {
+    Researcher researcher = researcherService.createResearcher(createResearcherRequest);
+    researcher = researcherService.saveResearcher(researcher);
+    return ResearcherResponse.from(researcher);
+  }
 
-    @PatchMapping("/{id}")
-    public ResearcherResponse updateResearcher(@PathVariable Long id, @Valid @RequestBody UpdateResearcherRequest updateResearcherRequest) {
-        Researcher researcher = researcherService.validateAndGetResearcher(id);
-        researcherService.updateResearcher(updateResearcherRequest, researcher);
-        researcher = researcherService.saveResearcher(researcher);
-        return ResearcherResponse.from(researcher);
-    }
+  @PatchMapping("/{id}")
+  public ResearcherResponse updateResearcher(
+      @PathVariable Long id, @Valid @RequestBody UpdateResearcherRequest updateResearcherRequest) {
+    Researcher researcher = researcherService.validateAndGetResearcher(id);
+    researcherService.updateResearcher(updateResearcherRequest, researcher);
+    researcher = researcherService.saveResearcher(researcher);
+    return ResearcherResponse.from(researcher);
+  }
 
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    @DeleteMapping("/{id}")
-    public void deleteResearcher(@PathVariable Long id) {
-        Researcher researcher = researcherService.validateAndGetResearcher(id);
-        researcherService.deleteResearcher(researcher);
-    }
+  @ResponseStatus(HttpStatus.NO_CONTENT)
+  @DeleteMapping("/{id}")
+  public void deleteResearcher(@PathVariable Long id) {
+    Researcher researcher = researcherService.validateAndGetResearcher(id);
+    researcherService.deleteResearcher(researcher);
+  }
 }
