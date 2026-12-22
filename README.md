@@ -23,8 +23,6 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
 - ### research-service
 
   Monolithic [`Spring Boot`](https://docs.spring.io/spring-boot/index.html) application that exposes a REST API to manage `Institutes`, `Articles`, `Researchers` and `Reviews`. The data is saved in `MySQL`.
-  
-  ![research-service-swagger](documentation/research-service-swagger.jpeg)
 
 - ### kafka-research-consumer
 
