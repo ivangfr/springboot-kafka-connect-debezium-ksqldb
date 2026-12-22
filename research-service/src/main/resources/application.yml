@@ -2,10 +2,6 @@ spring:
   application:
     name: research-service
   jpa:
-    # Close the persistence context when the service transaction ends.
-    # Lazy associations needed by responses must be fetched explicitly
-    # (see ResearcherRepository's @EntityGraph).
-    open-in-view: false
     hibernate:
       ddl-auto: none
   datasource:
