@@ -3,12 +3,10 @@ package com.ivanfranchin.kafkaresearchconsumer.kafka;
 import io.confluent.kafka.serializers.AbstractKafkaAvroDeserializer;
 import io.confluent.kafka.serializers.KafkaAvroDeserializerConfig;
 import java.util.Map;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.avro.Schema;
 import org.apache.avro.specific.SpecificData;
 import org.apache.kafka.common.serialization.Deserializer;
 
-@Slf4j
 public class SpecificAvroWithSchemaDeserializer extends AbstractKafkaAvroDeserializer
     implements Deserializer<Object> {
 
