@@ -41,7 +41,7 @@ On [ivangfr.github.io](https://ivangfr.github.io), I have compiled my Proof-of-C
   ```bash
   docker compose up -d
   ```
-  > **Note**: During the first run, Docker images for `mysql` and `kafka-connect` will be built with the names `springboot-kafka-connect-debezium-ksqldb_mysql` and `springboot-kafka-connect-debezium-ksqldb_kafka-connect`, respectively. To rebuild these images, run:
+  > **Note**: During the first run, Docker images for `mysql` and `kafka-connect` will be built with the names `springboot-kafka-connect-debezium-ksqldb-mysql:latest` and `springboot-kafka-connect-debezium-ksqldb-kafka-connect:latest`, respectively. To rebuild these images, run:
   > ```bash
   > docker compose build
   > ```
@@ -179,6 +179,13 @@ In order to have topics in `Kafka` with more than `1` partition, we must create 
   ```bash
   ./mvnw clean spring-boot:run --projects kafka-research-consumer -Dspring-boot.run.jvmArguments="-Dserver.port=9082"
   ```
+
+## Application URLs
+
+| Application             | URL                                   |
+|-------------------------|---------------------------------------|
+| research-service        | http://localhost:9080/swagger-ui.html |
+| kafka-research-consumer | http://localhost:9081/actuator/health |
 
 ## End-to-End Demo
 
